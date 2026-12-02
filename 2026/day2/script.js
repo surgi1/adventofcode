@@ -1,4 +1,5 @@
-// p2 is bruteforce instead of figuring out the right sort :shrug:
+// p2 naive exploits the weakness that we will be stepping from x to x almost all the time; actually all the time minus the number of switches between x and y,, which will happen exactly pattern.length-1 times
+// p2 verification is bruteforce :shrug:
 
 const permutator = (inputArr) => {
     let result = [];
@@ -46,5 +47,8 @@ const run2 = (data, pattern = 'roygbv'.split('')) => {
     )
 }
 
+const run2naive = (data, pattern = 'roygbv'.split('')) => data.length * pattern.length - (pattern.length - 1)
+
 console.log('p1', run(input));
 console.log('p2', run2(input));
+console.log('p2 naive', run2naive(input));
