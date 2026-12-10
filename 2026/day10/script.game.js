@@ -100,9 +100,7 @@ function startSolver(source) {
             if (solverWorker !== worker || maps[index] !== source) return;
             if (data.type === 'progress') {
                 const fmt = n => Number(n).toLocaleString();
-                $('solverStatus').textContent = data.stage === 'preparing'
-                    ? `Preparing search heuristics (${data.pattern}/${data.patterns})…`
-                    : `Searching · lower bound ${data.lowerBound} moves · ${fmt(data.expanded)} states expanded`;
+                $('solverStatus').textContent = `Searching · lower bound ${data.lowerBound} moves · ${fmt(data.expanded)} states expanded`;
                 return;
             }
             if (data.type === 'error') { failed(data.message); return; }
@@ -279,7 +277,7 @@ $('loadInput').onclick = () => {
 $('builtIn').onclick = () => {
     loadCollection(original, false);
     $('inputError').textContent = '';
-    $('inputStatus').textContent = 'Built-in puzzles restored.';
+    $('inputStatus').textContent = 'Exmaple puzzles restored.';
     $('inputPanel').open = false;
     $('builtIn').blur();
 };
