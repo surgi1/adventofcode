@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Shelters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><div><h1>HOHOHO! Welcome to Robot Shelters!</h1><p>One direction. Every robot. Find a way home.</p></div></header>
+<div class="toolbar"><div class="controls"><label for="gridSelect">Grid</label><select id="gridSelect"></select><span class="small" id="collectionLabel">Built-in puzzles</span></div><div class="controls"><button id="undo" title="Undo (Z)">↶ Undo</button><button id="reset" title="Reset (R)">↻ Reset</button></div></div>
+<details class="input-panel" id="inputPanel">
+  <summary>Load custom input</summary>
+  <p>Paste one or more grids separated by blank lines. Use # for walls, . for paths, @ for robots, and S for shelters. Loading replaces the current collection and starts a new game.</p>
+  <textarea id="inputText" spellcheck="false" aria-label="Custom puzzle input" placeholder="Paste your grids here..."></textarea>
+  <div class="controls">
+    <button id="loadInput">Load input</button>
+    <button id="builtIn">Return to example puzzles</button>
+    <span id="inputStatus" role="status" aria-live="polite"></span>
+  </div>
+  <span id="inputError" role="alert"></span>
+</details>
+<div class="stats"><div class="stat"><strong id="moves">0</strong><span>Moves</span></div><div class="stat"><strong class="green" id="sheltered">0 / 0</strong><span>Sheltered</span></div><div class="stat"><strong id="best">—</strong><span>Best</span></div><div class="stat"><strong id="minimum">—</strong><span>Proven minimum</span></div><div id="status" role="status" aria-live="polite">Use the arrow keys to begin.</div></div>
+
+<div id="solverPanel" class="solver-panel" hidden><span id="solverStatus" role="status" aria-live="polite"></span><button id="solverAction" type="button"></button></div>
+<div class="board" id="board"><canvas id="maze" role="img" aria-label="Maze with robots and shelters"></canvas></div>
+<div class="under"><div class="legend"><span><i class="swatch wall"></i>Wall</span><span><i class="swatch path"></i>Path</span><span><i class="swatch robot"></i>Robot</span><span><i class="swatch shelter"></i>Shelter</span><span><i class="swatch parked"></i>Sheltered robot</span></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><span class="small" id="zoomLabel"></span></div></div>
+<div class="bottom"><div class="arrows" aria-label="Direction controls"><button class="up" data-dir="U" aria-label="Up">↑</button><button class="left" data-dir="L" aria-label="Left">←</button><button class="down" data-dir="D" aria-label="Down">↓</button><button class="right" data-dir="R" aria-label="Right">→</button></div><div class="rules"><span>All robots move one cell together, even when standing on a shelter. Walls block individual robots. Win when every shelter is occupied simultaneously.</span><span class="small">Every direction command counts as one move, even if blocked.</span><span class="small"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Z</kbd> undo · <kbd>R</kbd> reset</span></div></div>
+<div class="history"><span class="small">Commands</span><code id="history">—</code><button id="copy" disabled>Copy</button></div>
+<details id="solution"><summary>Reveal optimal solution</summary><p>U = up, D = down, L = left, R = right.</p><textarea id="solutionText" readonly aria-label="Optimal solution" spellcheck="false" style="min-height:75px;overflow-wrap:anywhere;white-space:pre-wrap"></textarea><div class="controls"><button id="copySolution">Copy solution</button></div></details><details id="editor"><summary>Edit / inspect grid source</summary><p>Use # for walls, . for paths, @ for robots, and S for shelters. Applying changes resets this grid.</p><textarea id="source" spellcheck="false" aria-label="Grid source"></textarea><div class="controls"><button id="apply">Apply grid</button><button id="restore">Restore loaded grid</button></div><span id="editorError" role="alert"></span></details>
+<footer><a href="https://github.com/surgi1/adventofcode/tree/main/2026/day10">Code on github.</a> Merry Christmas!</footer>
+</main>
+<script src="puzzles.js"></script>
+<script src="engine.js"></script>
+<script src="solver.js"></script>
+<script src="script.game.js"></script></body></html>
